@@ -1,0 +1,4 @@
+obj_dir/
+sim_iv*
+dump.vcd
+__pycache__/
