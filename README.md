@@ -12,18 +12,20 @@ engine from my [mini-npu](https://github.com/SarahLakzit/mini-npu) family:
    `$urandom` (a hand-written LFSR gives bit-identical "random" data on
    every simulator), a self-contained golden model, and a single
    machine-checkable verdict line.
-2. **Proven on two independent simulators locally** — Verilator 5.054 and
-   Icarus Verilog 13.0 produce the identical verdict:
-   `PORTABLE_TB_RESULT: PASS (64 checks)`.
+2. **Proven on four simulator setups** — local Verilator 5.054, local
+   Icarus Verilog 13.0, **and both again on EDA Playground's cloud**
+   (Icarus 12.0, Verilator 5.044) produce the identical verdict:
+   `PORTABLE_TB_RESULT: PASS (64 checks)`. Cloud logs:
+   `waveforms/edaplayground_icarus.log`, `waveforms/edaplayground_verilator.log`.
 3. **Real waveform debugging evidence** — a VCD capture of the actual run
    (`waveforms/mini_npu_stream.vcd`), viewable in GTKWave/Surfer (the free
    Verdi equivalents), plus a rendered timing diagram
    (`waveforms/mini_npu_stream.png`) showing the four transaction phases.
-4. **EDA Playground run prepared** — the exact same sources were loaded
-   into edaplayground.com with **Synopsys VCS 2025.06** selected; the run
-   is pending the site's account-validation email. See
-   [docs/industry_tools.md](docs/industry_tools.md) for status and the
-   2-minute finish procedure.
+4. **Commercial simulators honestly out of reach** — EDA Playground's
+   VCS/Questa/Xcelium require a company/university email (Gmail is
+   explicitly refused), so no VCS run is claimed. The same sources run
+   there in ~2 minutes from any validated work/school account. See
+   [docs/industry_tools.md](docs/industry_tools.md).
 
 **10/10 automated tests pass** (`make test`).
 
@@ -72,10 +74,12 @@ docs/industry_tools.md      tool mapping, EDA Playground status + procedure
 
 ## Honest limitations
 
-- The **VCS run itself is pending**: EDA Playground requires account
-  validation (email link) before commercial simulators run; the email had
-  not arrived at commit time. The README and docs say so plainly — the
-  claim made today is *Verilator + Icarus identical verdicts*, not VCS.
+- **No VCS run is claimed.** EDA Playground's commercial simulators
+  require a validated account with a company/institution email — the
+  site explicitly refuses free addresses like Gmail, and faking an
+  affiliation would break its terms. The claim is *identical verdicts on
+  four free simulator setups* (two local, two on EDA Playground's
+  cloud), logs included.
 - Verdi/GTKWave skills are demonstrated via the open VCD flow; Verdi
   itself (FSDB, assertions GUI) needs a Synopsys license.
 - The DUT is small by design — portability discipline matters more than

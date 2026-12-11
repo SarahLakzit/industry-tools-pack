@@ -1,0 +1,15 @@
+EDA Playground (edaplayground.com) — cloud run, 2026-12-11
+Simulator: Icarus Verilog 12.0 (Doulos-hosted)
+Files: design.sv = rtl/mac_pe.sv + rtl/systolic_array.sv ; testbench.sv = tb/tb_portable.sv
+
+[2026-12-11 19:42:34 UTC] iverilog '-Wall' '-g2012' design.sv testbench.sv && unbuffer vvp a.out
+warning: Some design elements have no explicit time unit and/or time precision.
+Affected design elements: module mac_pe (design.sv:4), module systolic_array (design.sv:36)
+
+checked identity
+checked zeros
+checked extremes
+checked lfsr-random
+PORTABLE_TB_RESULT: PASS (64 checks)
+testbench.sv:147: $finish called at 1160000 (1ps)
+Done

@@ -31,43 +31,46 @@ Result: Verilator 5.054 and Icarus 13.0 both print
 `PORTABLE_TB_RESULT: PASS (64 checks)` — same source, same vectors,
 same answer.
 
-## EDA Playground status (honest)
+## EDA Playground status (honest, final)
 
 What was done on 2026-12-11:
 
-- Signed in to edaplayground.com with the Google account (free tier —
-  "non-commercial simulators and some commercial simulators").
+- Signed in to edaplayground.com with the Google account (free tier).
 - Loaded `rtl/mac_pe.sv` + `rtl/systolic_array.sv` into **design.sv** and
   `tb/tb_portable.sv` into **testbench.sv**.
-- Selected **Synopsys VCS 2025.06** (compile options
-  `-timescale=1ns/1ns +vcs+flush+all +warn=all -sverilog`).
-- Pressed Run → site answered **"User Validation Required"**: commercial
-  simulators need a validated account; the site sent a validation email
-  (resent once). The email had **not arrived** at commit time (checked
-  inbox and spam).
+- **Ran on the site's cloud Icarus Verilog 12.0** →
+  `PORTABLE_TB_RESULT: PASS (64 checks)` — log:
+  `waveforms/edaplayground_icarus.log`.
+- **Ran on the site's cloud Verilator v5.044** →
+  `PORTABLE_TB_RESULT: PASS (64 checks)` — log:
+  `waveforms/edaplayground_verilator.log`.
 
-### Finish procedure (~2 minutes, once the email arrives)
+So the identical verdict now holds on **four simulator setups**: local
+Verilator 5.054, local Icarus 13.0, Doulos-cloud Icarus 12.0, and
+Doulos-cloud Verilator 5.044.
 
-1. Click the validation link in the EDA Playground email.
-2. The playground tab still holds the code (or paste from this repo:
-   design = `rtl/mac_pe.sv` + `rtl/systolic_array.sv`,
-   testbench = `tb/tb_portable.sv`; simulator = Synopsys VCS 2025.06).
-3. Press **Run**, open the **Log** tab.
-4. Expected: `checked identity / zeros / extremes / lfsr-random` then
-   `PORTABLE_TB_RESULT: PASS (64 checks)` — identical to Verilator and
-   Icarus. Save the log into `waveforms/vcs_edaplayground.log` and update
-   this section.
+### Why there is no VCS run (and won't be, from a personal account)
 
-Also runnable the same way on: Siemens Questa 2025.2, Cadence Xcelium
-25.03, Aldec Riviera Pro 2025.04 (dropdown select — no code changes).
+Commercial simulators on EDA Playground (VCS, Questa, Xcelium, Riviera)
+require a **validated account**, and the site's validation form states
+explicitly: *"please supply your company or institution email address.
+Access will not be granted to freely available email addresses (eg
+gmail)."* The form also demands current company/institution affiliation
+details under limited-use terms. With only a personal Gmail address,
+validation is impossible without fabricating an affiliation — which
+would violate the site's terms, so it was not done. The exact same
+sources remain runnable there in ~2 minutes from any validated company
+or university account: paste design + testbench, pick the simulator,
+press Run, expect `PORTABLE_TB_RESULT: PASS (64 checks)`.
 
 ## Honest statement for applications
 
 > "Wrote simulator-portable testbenches (deterministic LFSR stimulus,
 > embedded vectors, self-checking golden model) proven with identical
-> verdicts on Verilator and Icarus; ran the same flow against commercial
-> simulators on EDA Playground. Waveform debugging with VCD +
-> GTKWave/Surfer. No VCS/Verdi license at home — used the free tier and
-> open-source equivalents."
+> verdicts on four simulator setups — local Verilator, local Icarus, and
+> both on EDA Playground's cloud. Waveform debugging with VCD +
+> GTKWave/Surfer. No VCS/Verdi license at home — commercial cloud
+> simulators require a company/university email, so I used open-source
+> equivalents and the free tier."
 
 Every word is verifiable from this repo and the two sibling projects.
